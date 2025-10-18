@@ -1,0 +1,50 @@
+# Fitness Agent Chrome Extension - Python Backend Dependencies
+# PMDA Architecture Implementation
+
+# Core dependencies
+pydantic>=2.0.0
+requests>=2.28.0
+python-dateutil>=2.8.0
+
+# Data processing and analysis
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Web scraping and API interactions
+beautifulsoup4>=4.11.0
+selenium>=4.8.0
+requests>=2.28.0
+
+# MCP (Model Context Protocol) for tool integration
+mcp>=1.18.0
+
+# Machine learning and NLP (optional for advanced features)
+scikit-learn>=1.2.0
+nltk>=3.8.0
+
+# Database and storage
+sqlite3  # Built-in with Python
+sqlalchemy>=2.0.0
+
+# API and web framework (for future backend service)
+fastapi>=0.95.0
+uvicorn>=0.22.0
+
+# Testing
+pytest>=7.2.0
+pytest-asyncio>=0.21.0
+
+# Development tools
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
+
+# AI Integration for enhanced recommendations
+google-generativeai>=0.3.0  # Official Google Gemini API client
+google-auth>=2.17.0  # Google authentication
+google-auth-oauthlib>=1.0.0  # OAuth support
+python-dotenv>=1.0.0  # Environment variable management
+
+# Optional: For advanced nutrition analysis
+# openai>=0.27.0  # For AI-powered meal analysis
+# anthropic>=0.3.0  # Alternative AI provider

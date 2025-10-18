@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Fitness & Nutrition Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .tab:hover {
+            background: #e2e8f0;
+        }
+
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .tracker-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .tracker-card h4 {
+            margin: 0 0 15px 0;
+            color: #2d3748;
+        }
+        
+        .env-config-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-box h4 {
+            margin: 0 0 10px 0;
+            color: #2d3748;
+        }
+        
+        .info-box pre {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .info-box code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .results h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .meal-recommendation {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .meal-recommendation h4 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .meal-recommendation p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .meal-recommendation strong {
+            color: #2d3748;
+        }
+
+        .nutrition-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .nutrition-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-item .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .nutrition-item .label {
+            font-size: 1rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-chart {
+            margin-top: 20px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .progress-chart h4 {
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-protein { background: #667eea; }
+        .progress-carbs { background: #48bb78; }
+        .progress-fats { background: #ed8936; }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+            font-size: 1.2rem;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #e53e3e;
+        }
+
+        .success-message {
+            background: #c6f6d5;
+            color: #2f855a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #38a169;
+        }
+
+        .ai-indicator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .settings-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .api-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .api-status.configured {
+            background: #c6f6d5;
+            color: #2f855a;
+        }
+
+        .api-status.not-configured {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .tracker-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tracker-card h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .nutrition-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tracker-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-secondary {
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .profile-section {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-section h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .recommendation-message {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #234e52;
+        }
+
+        .recommendation-message.high-protein {
+            background: #fef5e7;
+            border-left-color: #ed8936;
+            color: #744210;
+        }
+
+        .recommendation-message.high-calorie {
+            background: #fef2f2;
+            border-left-color: #f56565;
+            color: #742a2a;
+        }
+
+        .recommendation-message.high-carb {
+            background: #f0fff4;
+            border-left-color: #48bb78;
+            color: #22543d;
+        }
+
+        .recommendation-message.high-fat {
+            background: #faf5ff;
+            border-left-color: #9f7aea;
+            color: #553c9a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍛 Indian Fitness & Nutrition Assistant</h1>
+            <p>Your personalized AI-powered Indian nutrition and fitness guide</p>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <div class="tab active">📝 Input</div>
+                <div class="tab">📊 Tracker</div>
+                <div class="tab">⚙️ Settings</div>
+            </div>
+
+            <!-- Input Tab -->
+            <div id="input-tab" class="tab-content active">
+                <!-- User Name and Profile Selection -->
+                <div class="profile-section">
+                    <h3>👤 Your Profile</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-name">Your Name</label>
+                            <input type="text" id="user-name" name="user-name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-select">Load Saved Profile</label>
+                            <select id="profile-select" name="profile-select">
+                                <option value="">Select a saved profile...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <button type="button" id="load-profile-btn" class="btn-secondary">Load Profile</button>
+                        <button type="button" id="save-profile-btn" class="btn-secondary">Save Profile</button>
+                        <button type="button" id="delete-profile-btn" class="btn-danger">Delete Profile</button>
+                    </div>
+                </div>
+
+                <form id="fitness-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" name="height" min="100" max="250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fitness-goal">Fitness Goal</label>
+                            <select id="fitness-goal" name="fitness_goal" required>
+                                <option value="">Select Goal</option>
+                                <option value="weight_loss">Weight Loss</option>
+                                <option value="muscle_gain">Muscle Gain</option>
+                                <option value="strength_gain">Strength Gain</option>
+                                <option value="endurance_gain">Endurance Gain</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeline">Timeline to achieve goal</label>
+                            <input type="text" id="timeline" name="timeline" placeholder="e.g., 4 weeks, 3 months" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recent-meals">Recent Meals (Optional)</label>
+                        <textarea id="recent-meals" name="recent_meals" placeholder="What did you eat in your last 2-3 meals?"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="daily-budget">Daily Budget (₹)</label>
+                            <input type="number" id="daily-budget" name="daily_budget" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="next-meal-budget">Next Meal Budget (₹)</label>
+                            <input type="number" id="next-meal-budget" name="next_meal_budget" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn" id="generate-btn">🚀 Generate Indian Meal Recommendations</button>
+                    <p style="text-align: center; margin-top: 15px; color: #e53e3e; font-size: 14px; font-weight: bold;">
+                        🇮🇳 SPECIALIZED IN INDIAN CUISINE ONLY - Traditional Indian dishes and recipes
+                    </p>
+                </form>
+
+                <div id="results" class="results hidden">
+                    <h3>🍛 Your Personalized Indian Meal Recommendations</h3>
+                    <div id="meal-recommendations"></div>
+                    <div id="nutrition-summary"></div>
+                    <div id="progress-chart"></div>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <p>🤖 AI is analyzing your data and generating personalized Indian meal recommendations...</p>
+                </div>
+
+                <div id="error" class="error hidden"></div>
+            </div>
+
+            <!-- Tracker Tab -->
+            <div id="tracker-tab" class="tab-content">
+                <div class="results">
+                    <h3>📊 Your Nutrition Tracker</h3>
+                    <div id="tracker-content">
+                        <p>Complete your first recommendation to see your nutrition tracking data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="settings-section">
+                    <h3>⚙️ Settings & Configuration</h3>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label for="settings-gemini-api-key">Gemini 2.0 API Key</label>
+                            <input type="password" id="settings-gemini-api-key" name="gemini_api_key" placeholder="Enter your Gemini API key for enhanced AI recommendations">
+                            <small style="color: #718096; font-size: 14px; margin-top: 5px; display: block;">
+                                Get your free API key from <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color: #667eea;">Google AI Studio</a>
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="api-status">API Status</label>
+                            <div id="api-status" class="api-status not-configured">
+                                <span id="api-status-text">Not configured</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ai-mode">AI Enhancement Mode</label>
+                            <select id="ai-mode" name="ai_mode">
+                                <option value="basic">Basic (No AI)</option>
+                                <option value="enhanced">Enhanced (With Gemini AI)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn">💾 Save Settings</button>
+                        <button type="button" class="btn btn-secondary btn-small" id="test-api-key-btn">🧪 Test API Key</button>
+                    </form>
+                    
+                    <!-- Environment Configuration Note -->
+                    <div id="env-note" class="env-config-section">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
